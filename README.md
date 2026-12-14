@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness cybersecurity red-team tool (dsh-purge)</h1>
 
-<p align="center"><strong>Version 1.2.0</strong></p>
+<p align="center"><strong>Version 1.2.1</strong></p>
 <p align="center"><em>Maintained fork: <a href="https://github.com/Thekshy/dsh-purge">Thekshy/dsh-purge</a>. Original project and required attribution: <a href="https://github.com/YuJunZhiXue/dsh-purge">YuJunZhiXue/dsh-purge</a>.</em></p>
 
 
@@ -59,7 +59,7 @@ The author's personal channel: [t.me/LLM_PoJia](https://t.me/LLM_PoJia). Notes a
 
 ## What this is
 
-**dsh-purge** is a cybersecurity red-team plugin for the [DeepSeek Harness](https://www.deepseek.com/harness/) already installed on your machine. This is the **Thekshy maintained fork**. **1.2.0** targets **DSH 0.3.0-rc.2**; the same patch set also passes on **0.3.0-rc.1** and **0.3.0-alpha.1**, and the legacy branches still cover **0.2.1-rc.2**. Official **Web** (`dsh web`) and desktop compositions are supported. Install and Apply them separately.
+**dsh-purge** is a cybersecurity red-team plugin for the [DeepSeek Harness](https://www.deepseek.com/harness/) already installed on your machine. This is the **Thekshy maintained fork**. **1.2.1** targets **DSH 0.3.0-rc.2**; the same patch set also passes on **0.3.0-rc.1** and **0.3.0-alpha.1**, and the legacy branches still cover **0.2.1-rc.2**. Official **Web** (`dsh web`) and desktop compositions are supported. Install and Apply them separately.
 
 Harness does more than forward a prompt. It rewrites prompts, approval gates, sandbox policy, and session migration at runtime. Asking only “will the model answer” treats a host-layer block as a model refusal. This plugin separates those two layers on your own install, for controlled evaluation and for seeing which default policy is too tight.
 
@@ -133,12 +133,13 @@ This repo is [Apache License 2.0](./LICENSE). Forks and redistributions must kee
 
 ## Supported hosts
 
-**1.2.0 primarily targets DSH 0.3.0-rc.2.** Tested hosts: **0.3.0-rc.2**, **0.3.0-rc.1**, **0.3.0-alpha.1**, and legacy **0.2.1-rc.2**.
+**1.2.1 primarily targets DSH 0.3.0-rc.2.** Tested hosts: **0.3.0-rc.2**, **0.3.0-rc.1**, **0.3.0-alpha.1**, and legacy **0.2.1-rc.2**.
 
-- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**: use **1.2.0**. Patch targets were moved for the 0.3.0 layout: system prompt assembly, Messages system field, escalation errors, web-surface prompt, run_code registry, shared tool approval chunk, and fs observation policy.
-- **dsh 0.2.1-rc.2** (legacy desktop / `dsh web`): the older patch branches are retained. Use 1.2.0 or a 1.1.x tag.
+- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**: use **1.2.1**. Patch targets were moved for the 0.3.0 layout: system prompt assembly, Messages system field, escalation errors, web-surface prompt, run_code registry, shared tool approval chunk, and fs observation policy.
+- **dsh 0.2.1-rc.2** (legacy desktop / `dsh web`): the older patch branches are retained. Use 1.2.1 or a 1.1.x tag.
 - **dsh 0.1.x and 0.2.1-rc.3 / rc.4**: not supported.
 - On 0.3.0 the 0.2.x rewind-UI (#56/#77) and hung-prompt (#87/#88) workarounds are marked not applicable; those old host shapes are gone.
+- **macOS DSH Desktop Beta 2.0.25-beta.3**: the 0.3.0-alpha.1 runtime is packaged in `app.asar`; Helper utility processes are mapped back to the main app and Apply unpacks the archive before patching.
 
 Unmatched optional patches are marked not applicable; nothing is rewritten blindly.
 
@@ -210,7 +211,7 @@ node node_modules/dsh-purge/scripts/ensure-profile-bundle.mjs
 - On the desktop client you can also click the button (`dsh://` deep link; it still downloads the same tarball).
 
 <p align="center">
-  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.0&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>Install in desktop client</strong></a>
+  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.1&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>Install in desktop client</strong></a>
 </p>
 
 **Step 3 — Restart the host.** Adding the plugin to a profile does **not** patch `@deepseek-ai` by itself. Fully quit and reopen the host you just installed into (Web: stop `dsh web` and start again; Desktop: quit the tray icon too, then open the exe).

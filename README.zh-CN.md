@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness 网络安全红队工具（dsh-purge）</h1>
 
-<p align="center"><strong>Version 1.2.0</strong></p>
+<p align="center"><strong>Version 1.2.1</strong></p>
 <p align="center"><em>维护分支：<a href="https://github.com/Thekshy/dsh-purge">Thekshy/dsh-purge</a>。原作者与必须保留的署名：<a href="https://github.com/YuJunZhiXue/dsh-purge">YuJunZhiXue/dsh-purge</a>。</em></p>
 
 
@@ -59,7 +59,7 @@
 
 ## 介绍
 
-**dsh-purge** 是装在本机 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件，这是 **Thekshy 维护分支**。**1.2.0** 主要适配 **DSH 0.3.0-rc.2**；同一套补丁在 **0.3.0-rc.1**、**0.3.0-alpha.1** 上也通过，旧分支仍保留 **0.2.1-rc.2**。官方 **Web**（`dsh web`）和桌面组合都支持，两边分开装、分开应用。
+**dsh-purge** 是装在本机 [DeepSeek Harness](https://www.deepseek.com/harness/) 上的网络安全红队评测插件，这是 **Thekshy 维护分支**。**1.2.1** 主要适配 **DSH 0.3.0-rc.2**；同一套补丁在 **0.3.0-rc.1**、**0.3.0-alpha.1** 上也通过，旧分支仍保留 **0.2.1-rc.2**。官方 **Web**（`dsh web`）和桌面组合都支持，两边分开装、分开应用。
 
 Harness 不只是把问题交给模型。它还会在运行时改提示词、审批门、沙箱和会话格式。只看「模型答不答」，会把宿主拦截误当成模型拒绝。这个插件在你自己的安装里把这两层分开，用来做受控评测，也用来看默认策略该不该收紧。
 
@@ -135,12 +135,13 @@ Harness 不只是把问题交给模型。它还会在运行时改提示词、审
 
 ## 适配范围
 
-**1.2.0 主要适配 DSH 0.3.0-rc.2**。已测宿主：**0.3.0-rc.2 / rc.1 / alpha.1**，以及旧版 **0.2.1-rc.2**。
+**1.2.1 主要适配 DSH 0.3.0-rc.2**。已测宿主：**0.3.0-rc.2 / rc.1 / alpha.1**，以及旧版 **0.2.1-rc.2**。
 
-- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**：用 **1.2.0**。补丁已迁移到 0.3.0 的新布局：系统提示组装、Messages `system` 字段、升级错误、Web surface 提示、run_code 注册表、共享审批 chunk、fs 观察策略。
-- **dsh 0.2.1-rc.2**（旧版桌面 / `dsh web`）：保留旧补丁分支。用 1.2.0 或 1.1.x 标签。
+- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**：用 **1.2.1**。补丁已迁移到 0.3.0 的新布局：系统提示组装、Messages `system` 字段、升级错误、Web surface 提示、run_code 注册表、共享审批 chunk、fs 观察策略。
+- **dsh 0.2.1-rc.2**（旧版桌面 / `dsh web`）：保留旧补丁分支。用 1.2.1 或 1.1.x 标签。
 - **不支持 dsh 0.1.x 和 0.2.1-rc.3 / rc.4**。
 - 0.3.0 上 0.2.x 的回退 UI（#56/#77）和挂全文（#87/#88）兼容补丁标为不适用；旧宿主形状已经没了。
+- **macOS DSH Desktop Beta 2.0.25-beta.3**：0.3.0-alpha.1 运行时在 `app.asar` 里；插件会把 Helper 进程映射回主应用，点 Apply 时先解开归档再打补丁。
 
 对不上的可选补丁标为不适用，不会乱改文件。
 
@@ -212,7 +213,7 @@ node node_modules/dsh-purge/scripts/ensure-profile-bundle.mjs
 - 桌面客户端也可以点按钮（`dsh://` 唤起，下的仍是同一份压缩包）。
 
 <p align="center">
-  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.0&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>唤起客户端一键安装</strong></a>
+  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.1&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>唤起客户端一键安装</strong></a>
 </p>
 
 **第 3 步 —— 重启宿主。** 只把插件写进 profile **还不会**改 `@deepseek-ai`。完全退出再打开刚装的那个宿主（Web：停掉 `dsh web` 再开；桌面：托盘也要退出，再开 exe）。

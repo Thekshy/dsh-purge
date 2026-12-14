@@ -1,3 +1,19 @@
+# 1.2.1
+
+## 中文
+
+- **DSH Desktop Beta 2.0.25-beta.3**（macOS）：修正 macOS Helper Utility 进程的 `process.execPath` 识别，反推到主应用可执行文件，确保 `app.asar` 解包目标是主应用的 `Contents/Resources/app`，而不是 Helper.app。
+- 识别 `DSH Desktop Beta` 主程序名；新增 app.asar 解包路径后，插件可以在该版本桌面端正常定位宿主并应用补丁。
+- 补上 #15 `SANDBOX_CONFINE_PASSTHROUGH` 在桌面构建里的 `await runnerArgv(..., signal)` 变体，修复真实 2.0.25-beta.3 包上的 drifted。
+- 新增 helper→main 映射测试；本地 0.3.0-alpha.1 / rc.1 / rc.2 与真实 2.0.25-beta.3 复制包的补丁检查均为 0 pending / 0 drifted。
+
+## English
+
+- **DSH Desktop Beta 2.0.25-beta.3 (macOS)**: map the macOS Helper Utility process's `process.execPath` back to the main app executable, so sealed `app.asar` unpacking targets the main app's `Contents/Resources/app`, not `Helper.app`.
+- Recognize the `DSH Desktop Beta` executable name; after the app.asar unpack path, the plugin locates the host and applies patches on that desktop build.
+- Add the #15 `SANDBOX_CONFINE_PASSTHROUGH` variant for the desktop build's awaited `runnerArgv(..., signal)`, fixing drift on the real 2.0.25-beta.3 bundle.
+- Add helper-to-main mapping tests; local 0.3.0-alpha.1 / rc.1 / rc.2 and the real 2.0.25-beta.3 copied bundle all reach 0 pending / 0 drifted.
+
 # 1.2.0
 
 ## 中文

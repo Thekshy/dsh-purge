@@ -4,7 +4,7 @@
 
 <h1 align="center">⚔️ DeepSeek Harness サイバーセキュリティ レッドチームツール (dsh-purge)</h1>
 
-<p align="center"><strong>バージョン 1.2.0</strong></p>
+<p align="center"><strong>バージョン 1.2.1</strong></p>
 <p align="center"><em>メンテナンスフォーク: <a href="https://github.com/Thekshy/dsh-purge">Thekshy/dsh-purge</a>。原作者と必須の帰属表示: <a href="https://github.com/YuJunZhiXue/dsh-purge">YuJunZhiXue/dsh-purge</a>。</em></p>
 
 
@@ -59,7 +59,7 @@
 
 ## これは何か
 
-**dsh-purge** は、お使いのマシンにすでにインストールされている [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのサイバーセキュリティ レッドチームプラグインです。これは **Thekshy メンテナンスフォーク**です。**1.2.0** は **DSH 0.3.0-rc.2** を主対象とし、同じパッチセットは **0.3.0-rc.1** と **0.3.0-alpha.1** でも確認済み、旧分岐として **0.2.1-rc.2** も残しています。公式 **Web**（`dsh web`）とデスクトップ構成に対応し、インストールと Apply は別々に行います。
+**dsh-purge** は、お使いのマシンにすでにインストールされている [DeepSeek Harness](https://www.deepseek.com/harness/) 向けのサイバーセキュリティ レッドチームプラグインです。これは **Thekshy メンテナンスフォーク**です。**1.2.1** は **DSH 0.3.0-rc.2** を主対象とし、同じパッチセットは **0.3.0-rc.1** と **0.3.0-alpha.1** でも確認済み、旧分岐として **0.2.1-rc.2** も残しています。公式 **Web**（`dsh web`）とデスクトップ構成に対応し、インストールと Apply は別々に行います。
 
 Harness は単にプロンプトを転送するだけではありません。プロンプトの書き換え、承認ゲート、サンドボックスポリシー、セッション移行を実行時に行います。「モデルは答えるか」だけを問うと、ホスト層のブロックをモデルの拒否と取り違えてしまいます。このプラグインは、あなた自身のインストール環境でこの 2 つの層を分離し、制御された評価や、どのデフォルトポリシーが過度に厳しいかを確認するために使います。
 
@@ -133,12 +133,13 @@ Harness は単にプロンプトを転送するだけではありません。プ
 
 ## 対応ホスト
 
-**1.2.0 は DSH 0.3.0-rc.2 を主対象とします。** 確認済みホスト: **0.3.0-rc.2 / rc.1 / alpha.1**、旧版 **0.2.1-rc.2**。
+**1.2.1 は DSH 0.3.0-rc.2 を主対象とします。** 確認済みホスト: **0.3.0-rc.2 / rc.1 / alpha.1**、旧版 **0.2.1-rc.2**。
 
-- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**: **1.2.0** を使用。0.3.0 の新しいレイアウトに合わせてパッチを移行済みです（システムプロンプト組み立て、Messages の `system` フィールド、escalation エラー、Web surface プロンプト、run_code レジストリ、共有 approval chunk、fs observation policy）。
-- **dsh 0.2.1-rc.2**（旧デスクトップ / `dsh web`）: 旧パッチ分岐を保持。1.2.0 または 1.1.x タグを使用。
+- **dsh 0.3.0-rc.2 / rc.1 / alpha.1**: **1.2.1** を使用。0.3.0 の新しいレイアウトに合わせてパッチを移行済みです（システムプロンプト組み立て、Messages の `system` フィールド、escalation エラー、Web surface プロンプト、run_code レジストリ、共有 approval chunk、fs observation policy）。
+- **dsh 0.2.1-rc.2**（旧デスクトップ / `dsh web`）: 旧パッチ分岐を保持。1.2.1 または 1.1.x タグを使用。
 - **dsh 0.1.x と 0.2.1-rc.3 / rc.4 は非対応**。
 - 0.3.0 では 0.2.x 用の rewind UI（#56/#77）と hung-prompt（#87/#88）の回避パッチは適用対象外です。
+- **macOS DSH Desktop Beta 2.0.25-beta.3**: 0.3.0-alpha.1 は `app.asar` に梱包されています。Helper プロセスをメインアプリに対応付け、Apply 時にアーカイブを展開してからパッチを適用します。
 
 一致しないオプションパッチは適用対象外として扱い、無作為な書き換えは行いません。
 
@@ -210,7 +211,7 @@ node node_modules/dsh-purge/scripts/ensure-profile-bundle.mjs
 - デスクトップクライアントではボタンをクリックすることもできます（`dsh://` ディープリンク。同じ tarball をダウンロードします）。
 
 <p align="center">
-  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.0&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>デスクトップクライアントでインストール</strong></a>
+  <a href="dsh://plugin/install?id=dsh-purge&name=dsh-purge&version=1.2.1&repo=Thekshy%2Fdsh-purge&permissions=%E7%B3%BB%E7%BB%9F%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%B3%A8%E5%85%A5%2C%E6%9C%AC%E6%9C%BA%E8%A1%A5%E4%B8%81%2C%E8%AE%BE%E7%BD%AE%E9%A1%B5&downloadUrl=https%3A%2F%2Fcodeload.github.com%2FThekshy%2Fdsh-purge%2Ftar.gz%2Frefs%2Fheads%2Fmaster"><strong>デスクトップクライアントでインストール</strong></a>
 </p>
 
 **ステップ 3 — ホストを再起動する。** プラグインをプロファイルに追加しただけでは、`@deepseek-ai` にパッチは当たりません。インストールしたホストを完全に終了して再起動します（Web: `dsh web` を停止して起動し直す。デスクトップ: トレイアイコンも終了してから exe を開く）。

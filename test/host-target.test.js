@@ -10,6 +10,11 @@ import {
   hostCompat,
   patchAppliesHere,
 } from "../lib/core.js";
+import {
+  findDesktopAppExecutable,
+  isDshDesktopBetaExecutable,
+  mainAppExecutableFromHelper,
+} from "../lib/desktop.js";
 
 function hostFixture(version) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-purge-host-"));
@@ -44,6 +49,43 @@ test("hostCompat accepts a host when it matches any declared target", () => {
     assert.equal(hostCompat(fixture.aiBase, ["0.2.1-rc.2"]).ok, false);
   } finally {
     fs.rmSync(fixture.root, { recursive: true, force: true });
+  }
+});
+
+test("macOS Helper utility processes map back to the main DSH Desktop Beta app", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "dsh-purge-helper-"));
+  try {
+    const app = path.join(root, "DSH Desktop Beta.app");
+    const main = path.join(app, "Contents", "MacOS", "DSH Desktop Beta");
+    const helper = path.join(
+      app,
+      "Contents",
+      "Frameworks",
+      "DSH Desktop Beta Helper.app",
+      "Contents",
+      "MacOS",
+      "DSH Desktop Beta Helper",
+    );
+    fs.mkdirSync(path.dirname(main), { recursive: true });
+    fs.mkdirSync(path.dirname(helper), { recursive: true });
+    fs.writeFileSync(main, "");
+    fs.writeFileSync(helper, "");
+
+    assert.equal(isDshDesktopBetaExecutable(main), true);
+    assert.equal(isDshDesktopBetaExecutable(helper), false);
+    assert.equal(mainAppExecutableFromHelper(helper), main);
+    assert.equal(
+      findDesktopAppExecutable({
+        execPath: helper,
+        resourcesPath: "",
+        argv: [],
+        env: {},
+        versions: { electron: "44.0.0" },
+      }),
+      main,
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
