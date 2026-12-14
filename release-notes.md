@@ -1,3 +1,25 @@
+# 1.2.0
+
+## 中文
+
+- 版本 **1.2.0**：Thekshy 维护分支。主线支持 **DSH 0.3.0-rc.2**；同一套补丁也通过 **0.3.0-rc.1 / 0.3.0-alpha.1** 检查，旧补丁分支保留 **0.2.1-rc.2**。
+- 适配 0.3.0 的新布局：
+  - 系统提示改为新的 admission 结构：补丁 #55 每一步用当前整段提示替换第一条，补丁 #40 在 complete 段下保留注入，补丁 #72 让 Messages 的 `system` 字段使用当前提示。
+  - 升级错误改用 `SandboxEscalationError`，更新 #13/#14/#35；fs 观察策略改用 `requirePresent`，更新 #17；重复工具提醒、Web surface 提示、交付物提示、run_code 注册表、共享审批 chunk 等按新包位置迁移。
+  - 0.3.0 上 0.2.x 的 rewind UI（#56/#77）与 hung-prompt（#87/#88）标记为不适用，避免误报 drifted。
+- 插件自更新、欢迎链接和安装地址改指向 `Thekshy/dsh-purge`；保留原作者 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge) 署名、NOTICE 和 Apache-2.0 许可。
+- 已在隔离的 0.3.0-rc.2 宿主验证插件启动、状态接口和 red-team 路由；补丁引擎在 0.3.0-rc.2 / rc.1 / alpha.1 上均达到 0 pending / 0 drifted。
+
+## English
+
+- **1.2.0**: Thekshy maintained fork. Primary target: **DSH 0.3.0-rc.2**; the same patch set also passes **0.3.0-rc.1 / 0.3.0-alpha.1**, with legacy branches retained for **0.2.1-rc.2**.
+- Adapted to the 0.3.0 layout:
+  - System prompt admission now uses the new structure: #55 replaces the first system prompt with the current full prompt, #40 keeps injected sections under a complete prompt, and #72 keeps the Messages `system` field on the current prompt.
+  - Escalation errors use `SandboxEscalationError` (#13/#14/#35); fs observation uses `requirePresent` (#17); repeat-reminder, web-surface prompt, deliverable prompt, run_code registry and the shared approval chunk were moved/updated.
+  - The 0.2.x rewind UI (#56/#77) and hung-prompt (#87/#88) workarounds are marked not applicable on 0.3.0 instead of reporting drift.
+- Self-update, welcome links and install URLs now point to `Thekshy/dsh-purge`; original attribution to [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge), NOTICE and Apache-2.0 are preserved.
+- Verified plugin boot, status endpoints and red-team routes in an isolated 0.3.0-rc.2 host; the patch engine reaches 0 pending / 0 drifted on 0.3.0-rc.2 / rc.1 / alpha.1.
+
 # 1.1.83
 
 ## 中文
